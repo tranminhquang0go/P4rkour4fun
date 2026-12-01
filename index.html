@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>P4rkour4Fun – Game parkour chạy trên mái nhà</title>
+<meta name="description" content="Chơi game parkour miễn phí ngay trên trình duyệt: chạy, nhảy, trượt qua các mái nhà. Không cần cài đặt.">
+<meta name="theme-color" content="#2b2060">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<p class="brand" aria-label="P4rkour4fun">P<b>4</b>rkour<b>4</b>fun</p>
+<main id="wrap">
+  <canvas id="c" aria-label="Màn chơi parkour"></canvas>
+  <div id="cr">Creator: Wuang</div>
+
+  <div id="hud" class="hud" hidden>
+    <div class="hud-l"><b id="h-dist" class="h-dist">0 m</b><span id="h-best" class="h-best"></span></div>
+    <div class="hud-m">
+      <span class="chip chip-coin"><i class="coin" aria-hidden="true"></i><b id="h-coin-n">0</b></span>
+      <span id="h-combo" class="chip chip-combo" hidden></span>
+      <span id="pw-shield" class="pw" hidden><svg class="pwi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3c0 6.5-3 11.5-7.5 14-4.5-2.5-7.5-7.5-7.5-14z" fill="#38b6ff"/><path d="M12 6.5v10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg><b></b></span>
+      <span id="pw-mag" class="pw" hidden><svg class="pwi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v7a5 5 0 0 0 10 0V5" fill="none" stroke="#ff5d4a" stroke-width="4.2"/><path d="M4.9 2.5h4.2v3.4H4.9zM14.9 2.5h4.2v3.4h-4.2z" fill="#e8e8f0"/></svg><b></b></span>
+      <span id="pw-x2" class="pw" hidden><i class="x2" aria-hidden="true">×2</i><b></b></span>
+    </div>
+    <button id="b-pause" class="ib" type="button"></button>
+  </div>
+
+  <!-- Thanh trên cùng: dùng chung cho sảnh và các màn hình menu -->
+  <div id="topbar" class="topbar" hidden>
+    <span id="m-coins" class="bal"></span>
+    <div class="tb-r">
+      <button id="b-user" class="pill pill-user" type="button"></button>
+      <button id="b-acct" class="pill" type="button"></button>
+      <button id="b-hub" class="ib ib-lg" type="button"><span class="ic"></span><i class="dot" hidden></i></button>
+    </div>
+  </div>
+
+  <!-- Sảnh chính: giữa màn là nhân vật đang chạy (vẽ trên canvas) -->
+  <section id="lobby" class="lobby" hidden>
+    <div id="rot" class="rot" hidden><span id="rot-i" class="ic"></span><span id="rot-t"></span><button id="rot-ok" class="lnk" type="button"></button></div>
+    <div class="l-bot">
+      <div class="mappick">
+        <button id="map-prev" class="ib" type="button"></button>
+        <div class="mp-txt" aria-live="polite"><b id="mp-name"></b><small id="mp-best"></small></div>
+        <button id="map-next" class="ib" type="button"></button>
+      </div>
+      <button id="b-play" class="btn btn-coral btn-play" type="button"></button>
+    </div>
+  </section>
+
+  <!-- Menu: tạm dừng / ngã -->
+  <section id="menu" class="menu" hidden>
+    <div class="menu-card">
+      <h1 id="m-title"></h1>
+      <p id="m-msg"></p>
+      <div id="m-result" class="result" hidden><b id="r-m" class="r-m"></b><span id="r-c" class="chip chip-coin"></span><span id="r-best" class="badge" hidden></span></div>
+      <div class="m-actions">
+        <button id="b-revive" class="btn btn-sun" type="button" hidden></button>
+        <button id="b-main" class="btn btn-coral" type="button"></button>
+        <button id="b-alt" class="btn btn-ghost" type="button" hidden></button>
+        <button id="b-home" class="btn btn-ghost" type="button"></button>
+      </div>
+      <p id="m-tip" class="tip"></p>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="dlg" class="dlg" hidden>
+    <div id="dlg-p" class="panel" role="dialog" aria-modal="true" aria-labelledby="dlg-h">
+      <h2 id="dlg-h"></h2>
+      <div id="dlg-b" class="dlg-b"></div>
+      <button id="dlg-x" class="btn btn-ghost done" type="button"></button>
+    </div>
+  </div>
+
+  <div id="boot-msg" class="boot" hidden></div>
+  <noscript><div class="boot">Bật JavaScript để chơi game. / Enable JavaScript to play.</div></noscript>
+</main>
+<p class="hint" id="hint"></p>
+<p class="hint"><a id="pv" href="privacy.html"></a></p>
+</body>
+</html>
